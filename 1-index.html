@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhargav Patel · Instrumentation Engineer</title>
+<meta name="description" content="Instrumentation Engineer in the dairy industry. PLC, SCADA, field instrumentation, calibration and plant reliability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F3EC;
+    --ink:#1C1A17;
+    --muted:#6E6559;
+    --line:#E4DCCE;
+    --accent:#C25A2B;
+    --card:#FFFFFF;
+    --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+    --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.7;
+    font-weight:400;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  .nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(247,243,236,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+  .nav .brand{
+    font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:0;
+    color:var(--ink);margin-right:auto;
+  }
+  .nav a.link{
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;
+  }
+  .nav a.link:hover{color:var(--ink);text-decoration:none}
+  .nav a.link[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+  /* hero */
+  header.hero{padding:76px 0 40px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:20px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(40px,8.4vw,68px);line-height:1.02;letter-spacing:-0.015em;
+    margin:0 0 22px;
+  }
+  .lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);margin:0 0 26px;max-width:32em;line-height:1.6}
+  .meta{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:0}
+  .meta strong{color:var(--ink);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:38px 0 0;background:var(--line);border:1px solid var(--line)}
+  .stat{background:var(--card);padding:22px 20px}
+  .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-0.01em;line-height:1.2;margin-bottom:6px}
+  .stat span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  section{padding:56px 0 0}
+  h2{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin:0 0 24px;
+    display:flex;align-items:center;gap:16px;
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  p{margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);padding:30px 32px}
+  .card p:last-child{margin-bottom:0}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:26px 0;border-top:1px solid var(--line)}
+  .job:first-of-type{border-top:0;padding-top:0}
+  .job .when{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px;line-height:1.9}
+  .job h3{margin:0 0 6px;font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:-0.005em}
+  .job .org{margin:0 0 12px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .job ul{margin:0;padding-left:17px;color:var(--muted);font-size:15.5px;line-height:1.75}
+  .job li{margin-bottom:7px}
+
+  /* chips */
+  .group{margin-bottom:22px}
+  .group:last-child{margin-bottom:0}
+  .group h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13.5px;padding:6px 13px;border-radius:999px;background:#FDFBF6;color:var(--ink);border:1px solid var(--line)}
+
+  /* instrument list */
+  .inst{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0 32px;margin:0;padding:0;list-style:none}
+  .inst li{padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+  .inst li:first-child,.inst li:nth-child(2){border-top:0;padding-top:0}
+  .inst b{display:block;font-weight:600}
+  .inst span{color:var(--muted);font-size:14px}
+
+  /* plain list */
+  .plain{margin:0;padding:0;list-style:none}
+  .plain li{padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+  .plain li:first-child{border-top:0;padding-top:0}
+  .plain li > span{display:block;color:var(--muted);font-size:14.5px}
+  .plain li b{font-weight:600}
+
+  /* contact placeholder */
+  .placeholder{border:1px dashed #D6C7B0;background:#FDFAF4;padding:26px 28px}
+  .placeholder .tag{
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    color:var(--accent);display:block;margin-bottom:10px;
+  }
+  .placeholder p{margin:0;color:var(--muted);font-size:15px}
+
+  footer{
+    margin-top:60px;padding:24px 0 48px;border-top:1px solid var(--line);
+    font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .wrap{padding:0 20px}
+    header.hero{padding-top:52px}
+    .stats{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:6px}
+    .inst{grid-template-columns:1fr}
+    .inst li:nth-child(2){border-top:1px solid var(--line);padding-top:14px}
+    .card{padding:22px 20px}
+    .placeholder{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Bhargav Patel</a>
+    <a class="link" href="index.html" aria-current="page">Profile</a>
+
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Instrumentation Engineer</span>
+    <h1>Bhargav Patel</h1>
+    <p class="lede">I keep the instruments and control systems of a dairy plant running: flowmeters, transmitters, PLCs and the loops that hold a milk powder plant steady.</p>
+    <p class="meta"><strong>Maintenance section</strong> · Sabar Dairy (Sabar-2) · Gujarat, India</p>
+
+    <div class="stats">
+      <div class="stat"><b>11 years</b><span>In the dairy industry</span></div>
+      <div class="stat"><b>5 years</b><span>Service &amp; quality engineering</span></div>
+      <div class="stat"><b>B.E.</b><span>Instrumentation &amp; Control</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <div class="card">
+      <p>I am an instrumentation engineer working in the maintenance section of Sabar Dairy (Sabar-2) in Gujarat. About eleven years in the dairy industry, across the refrigeration plant and the milk powder plant, on a site that runs powder lines installed by Tetra Pak, Bosch packing machines, a whey powder plant, a water treatment plant and a sugar section.</p>
+      <p>Before the dairy work I spent about five years at Kesar Technique as a Service &amp; Quality Engineer, which is where the field habit started: go to the machine, read the signal, and find the actual cause instead of the convenient one.</p>
+      <p>My work is instrumentation maintenance and troubleshooting, PLC and SCADA support, calibration, and the documentation that keeps a plant auditable: calibration SOPs, certificates, instrument records.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="card">
+      <div class="job">
+        <div class="when">Dairy industry<br>~11 years</div>
+        <div>
+          <h3>Instrumentation Engineer</h3>
+          <p class="org">Sabar Dairy (Sabar-2) · Maintenance section · Gujarat, India</p>
+          <ul>
+            <li>Instrumentation maintenance and troubleshooting across powder plant, refrigeration, WTP and sugar section.</li>
+            <li>PLC, SCADA, field instrumentation and automation support.</li>
+            <li>Calibration and instrumentation documentation, including calibration SOPs.</li>
+            <li>Preventive maintenance and plant reliability work.</li>
+            <li>One Kaizen improvement idea submitted every month.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Earlier<br>~5 years</div>
+        <div>
+          <h3>Service &amp; Quality Engineer</h3>
+          <p class="org">Kesar Technique</p>
+          <ul>
+            <li>Service and quality engineering on customer equipment.</li>
+            <li>On-site commissioning, fault finding and quality follow-up.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Plant experience</h2>
+    <div class="card">
+      <ul class="plain">
+        <li><b>Dairy powder plant</b>: spray drying and powder handling instrumentation, including a new whey powder plant.</li>
+        <li><b>Tetra Pak lines</b>: process lines installed by Tetra Pak, including MIS data and IMCC communication.</li>
+        <li><b>Bosch packing machines</b>: packing line instrumentation, printer and encoder integration.</li>
+        <li><b>Whey powder plant</b>: instrumentation for the whey powder section.</li>
+        <li><b>Water treatment plant (WTP)</b>: Siemens S7-1200 PLC control and field instruments.</li>
+        <li><b>Sugar section</b>: fieldbus-connected pumps and valve control.</li>
+        <li><b>Refrigeration plant</b>: instrumentation and control for the refrigeration system.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical skills</h2>
+    <div class="card">
+      <div class="group">
+        <h4>Control &amp; automation</h4>
+        <div class="chips">
+          <span class="chip">Siemens S7-1200 PLC</span>
+          <span class="chip">SCADA</span>
+          <span class="chip">PID tuning (Ziegler-Nichols)</span>
+          <span class="chip">Variable-frequency drives (Danfoss)</span>
+          <span class="chip">RIO cards</span>
+        </div>
+      </div>
+      <div class="group">
+        <h4>Field instrumentation</h4>
+        <div class="chips">
+          <span class="chip">Calibration</span>
+          <span class="chip">Instrumentation documentation</span>
+          <span class="chip">Calibration SOPs</span>
+          <span class="chip">4–20 mA signal wiring</span>
+          <span class="chip">AS-i and fieldbus diagnostics</span>
+        </div>
+      </div>
+      <div class="group">
+        <h4>Reliability</h4>
+        <div class="chips">
+          <span class="chip">Preventive maintenance</span>
+          <span class="chip">Plant reliability</span>
+          <span class="chip">Root-cause troubleshooting</span>
+          <span class="chip">Kaizen improvement</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Instruments &amp; systems I work with</h2>
+    <div class="card">
+      <ul class="inst">
+        <li><b>Endress+Hauser Promag H</b><span>Electromagnetic flowmeters</span></li>
+        <li><b>Endress+Hauser mass flowmeters</b><span>Mass flow measurement</span></li>
+        <li><b>Micropilot FMR51</b><span>Radar level measurement</span></li>
+        <li><b>Flowserve Logix 500si</b><span>Digital valve positioners</span></li>
+        <li><b>GEMU 554 with 1434 UPOS</b><span>Process valves and position feedback</span></li>
+        <li><b>Minebea Intec Econus</b><span>Weighing and scale electronics</span></li>
+        <li><b>Videojet 1550</b><span>Printers and encoders</span></li>
+        <li><b>Crowcon Xgard</b><span>Gas detection</span></li>
+        <li><b>RIO cards</b><span>Remote I/O and communication</span></li>
+        <li><b>RTDs and transmitters</b><span>Temperature measurement and calibration</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <div class="card">
+      <ul class="plain">
+        <li><b>One Kaizen every month.</b> A small improvement idea submitted on a fixed rhythm, rather than waiting for a big project.</li>
+        <li><b>Calibration with paperwork.</b> SOPs, certificates and instrument records that hold up in an audit, not just a working loop.</li>
+        <li><b>Find the cause.</b> Troubleshooting that goes to the root: a damaged AS-i cable, a stuck scale, a fieldbus fault. Not resetting the symptom and moving on.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <!-- CONTACT PLACEHOLDER: add phone and email here when ready, then delete this comment block. -->
+    <div class="placeholder">
+      <span class="tag">Placeholder: to be added</span>
+      <p>Contact details go here. When you are ready, replace this box with your phone number or email address.</p>
+    </div>
+  </section>
+
+  <footer>
+    Bhargav Patel · Instrumentation Engineer · Gujarat, India · Updated December 2026
+  </footer>
+
+</div>
+</body>
+</html>
